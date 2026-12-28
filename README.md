@@ -6,11 +6,11 @@ I'm a cloud engineer interested in security operations and incident response. I 
 
 **Cybersecurity**
 
-I support customers with cloud access issues. My role gives me exposure to incident response, security monitoring with Wazuh and endpoint protection with CrowdStrike Falcon. In my labs, I use Wireshark, Linux logs and AWS events to reconstruct timelines.
+I support customers with cloud access issues. My role gives me exposure to security monitoring and incident response. In my labs, I use Wireshark, Linux logs and AWS events to reconstruct timelines.
 
 **Cloud infrastructure**
 
-I troubleshoot Linux and OpenStack environments, from virtual machine connectivity to backup and recovery. I also have exposure to storage systems, GPU infrastructure and VPNs including WireGuard and IPsec.
+I troubleshoot Linux and OpenStack environments, from virtual machine connectivity to backup and recovery. I also have exposure to GPU and storage infrastructure, WireGuard and IPsec VPNs, and live kernel patching with ReadyKernel.
 
 **Platform engineering and operations**
 
@@ -35,7 +35,7 @@ I configured a CloudWatch alarm for three failed console sign-ins in five minute
 
 ## Other projects
 
-- [Cloud alert replay](https://github.com/khemchandra4/security-investigations/tree/main/detections/console-login) — A Python exercise that groups seven synthetic sign-in events into alert windows and compares two triage decisions.
+- [Cloud alert replay](https://github.com/khemchandra4/security-investigations/tree/main/detections/console-login) — I used seven synthetic events to compare two alerts. The replay groups six failures into two windows and picks up the successful sign-in in the following window.
 - [Python coursework](https://github.com/khemchandra4/email_scraper) — An early HTML parsing project using regular expressions to identify email patterns in page content.
 - [Personal website](https://my-portfolio-rosy-chi.vercel.app) — A Next.js portfolio for my projects, work experience and training.
 
