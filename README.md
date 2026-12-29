@@ -1,47 +1,46 @@
 # Khemchandra Chaudhari
 
-I'm a cloud engineer interested in security operations and incident response. I work in cloud infrastructure support and use my labs to investigate suspicious sign-ins, network traffic and host activity.
+**Cloud Engineer · Microsoft Certified: Security Operations Analyst Associate (SC-200)**
 
-## What I work on
+I work in cloud infrastructure support and focus on security operations. In my labs, I investigate suspicious sign-ins, trace network activity and document why I closed or escalated an alert.
 
-**Cybersecurity**
+## Featured investigations
 
-I support customers with cloud access issues. My role gives me exposure to security monitoring and incident response. In my labs, I use Wireshark, Linux logs and AWS events to reconstruct timelines.
+### [AWS CloudTrail and IAM](https://github.com/khemchandra4/aws-cloudtrail-iam-monitoring) · Same alarm, two decisions
 
-**Cloud infrastructure**
+I configured a CloudWatch alarm for three failed console sign-ins in five minutes. I also narrowed a test user's inline S3 policy to object reads and writes in one bucket.
 
-I troubleshoot Linux and OpenStack environments, from virtual machine connectivity to backup and recovery. I also have exposure to GPU and storage infrastructure, WireGuard and IPsec VPNs, and live kernel patching with ReadyKernel.
+In a [simulated investigation](https://github.com/khemchandra4/security-investigations/tree/main/detections/console-login), two alerts met the same threshold.
 
-**Platform engineering and operations**
+- **Closed as expected activity.** Three users each failed once and confirmed their own attempts.
+- **Escalated as suspected account compromise.** One account had three failures. Nine seconds after the window closed, a sign-in succeeded from the same address. The account owner disputed it.
 
-I test cloud dashboard changes, compare what the interface shows with API responses and retest fixes. I'm especially interested in how a platform explains failed operations and helps users recover.
+### [VPC Flow Logs and Athena](https://github.com/khemchandra4/aws-vpc-flow-logs-athena) · Finding a port sweep
 
-## Featured security projects
+I grouped rejected traffic by source and destination in Athena. One pair accounted for **204 flow records across 100 ports**. Counting distinct ports helped me separate a sweep from repeated attempts against one service. You can [run all six queries locally](https://github.com/khemchandra4/aws-vpc-flow-logs-athena/blob/main/03_replay.py) on synthetic data.
 
-### [Security investigations](https://github.com/khemchandra4/security-investigations)
+### [Security investigations](https://github.com/khemchandra4/security-investigations) · Reading the packets behind a login
 
-An FTP login succeeded and the server sent two completion replies. Did the file download? In [Cap](https://github.com/khemchandra4/security-investigations/blob/main/cases/cap.md), I matched both replies to directory listings. The file request failed, but the password had already crossed the network in cleartext.
+In [Cap](https://github.com/khemchandra4/security-investigations/blob/main/cases/cap.md), the FTP server sent two completion replies after a successful login. I matched both replies to directory listings in Wireshark. The file request failed, but the password had already crossed the network in cleartext.
 
-- [Vantage](https://github.com/khemchandra4/security-investigations/blob/main/writeups/vantage.md) — I matched traffic across two captures and reassembled a CSV response split across TCP segments.
-- [Logging](https://github.com/khemchandra4/security-investigations/blob/main/writeups/logging-ad.md) — I traced eight Active Directory group entries to three distinct users.
+## Professional experience
 
-### [VPC Flow Logs and Athena](https://github.com/khemchandra4/aws-vpc-flow-logs-athena)
+I help customers troubleshoot Linux and OpenStack issues, including VM connectivity, backups and recovery. My role gives me exposure to security monitoring and incident response. I also compare cloud dashboard behavior with API responses and retest fixes.
 
-One source generated **204 rejected flow records across 100 destination ports** in my AWS lab. Counting ports helped distinguish a sweep from repeated attempts against a single service. The repo includes [six Athena queries](https://github.com/khemchandra4/aws-vpc-flow-logs-athena/blob/main/05_detection_queries.sql) and a [local SQLite replay](https://github.com/khemchandra4/aws-vpc-flow-logs-athena/blob/main/03_replay.py) with synthetic data.
+## Technical skills
 
-### [CloudTrail sign-in monitoring and IAM](https://github.com/khemchandra4/aws-cloudtrail-iam-monitoring)
+| Area | Tools and experience |
+| --- | --- |
+| Security labs | Wireshark, CloudTrail, CloudWatch, IAM, Python and SQL |
+| Infrastructure | Linux and OpenStack, with exposure to GPU infrastructure, storage and live kernel patching with ReadyKernel |
+| Networking | Packet analysis, VPN connectivity, WireGuard and IPsec |
 
-I configured a CloudWatch alarm for three failed console sign-ins in five minutes. In a [simulated investigation](https://github.com/khemchandra4/security-investigations/blob/main/cases/aws-console.md), the decisive event came nine seconds after the window closed. A sign-in succeeded from the same address, and the account owner disputed it.
+## More casework
 
-## Other projects
+- [Vantage](https://github.com/khemchandra4/security-investigations/blob/main/writeups/vantage.md) · I matched 48 distinct TCP segment signatures across two captures and reassembled a CSV response split between packets.
+- [Logging](https://github.com/khemchandra4/security-investigations/blob/main/writeups/logging-ad.md) · I followed nested Active Directory groups to find the three distinct users behind eight membership entries.
 
-- [Cloud alert replay](https://github.com/khemchandra4/security-investigations/tree/main/detections/console-login) — I used seven synthetic events to compare two alerts. The replay groups six failures into two windows and picks up the successful sign-in in the following window.
-- [Python coursework](https://github.com/khemchandra4/email_scraper) — An early HTML parsing project using regular expressions to identify email patterns in page content.
-- [Personal website](https://my-portfolio-rosy-chi.vercel.app) — A Next.js portfolio for my projects, work experience and training.
-
-## Certification and training
-
-**Microsoft Certified: Security Operations Analyst Associate (SC-200)**
+## Additional training
 
 - AWS Cloud Practitioner Essentials
 - Introduction to Splunk Security Essentials
