@@ -1,44 +1,54 @@
 # Khemchandra Chaudhari
 
-**Cloud Engineer · Microsoft Certified: Security Operations Analyst Associate (SC-200)**
+**L1 Cloud Engineer** · [Microsoft Certified: Security Operations Analyst Associate (SC-200)](https://learn.microsoft.com/en-in/users/khemchandrachaudhari-9096/credentials/D9F56BEE432C69A6)
 
-I work in cloud infrastructure support and focus on security operations. In my labs, I investigate suspicious sign-ins, trace network activity and document why I closed or escalated an alert.
+## About me
 
-## Featured investigations
+I’m Khemchandra, a cloud engineer with a particular interest in cybersecurity and the systems that underpin it.
 
-### [AWS CloudTrail and IAM](https://github.com/khemchandra4/aws-cloudtrail-iam-monitoring) · Same alarm, two decisions
+Working with production infrastructure has shaped how I approach security. Understanding how a system is built, how its components interact and how it behaves under failure makes investigating unusual activity considerably more interesting.
 
-I configured a CloudWatch alarm for three failed console sign-ins in five minutes. I also narrowed a test user's inline S3 policy to object reads and writes in one bucket.
+My work spans cloud infrastructure, security investigations and platform engineering. I’m particularly interested in the problems that sit between these disciplines, where understanding the underlying technology matters as much as understanding the threat.
 
-In a [simulated investigation](https://github.com/khemchandra4/security-investigations/tree/main/detections/console-login), two alerts met the same threshold.
+Outside work, I spend time exploring cloud security, digital forensics and both offensive and defensive security through independent projects and CTFs.
 
-- **Closed as expected activity.** Three users each failed once and confirmed their own attempts.
-- **Escalated as suspected account compromise.** One account had three failures. Nine seconds after the window closed, a sign-in succeeded from the same address. The account owner disputed it.
+## Investigations
 
-### [VPC Flow Logs and Athena](https://github.com/khemchandra4/aws-vpc-flow-logs-athena) · Finding a port sweep
+### [AWS CloudTrail and IAM](https://github.com/khemchandra4/aws-cloudtrail-iam-monitoring)
 
-I grouped rejected traffic by source and destination in Athena. One pair accounted for **204 flow records across 100 ports**. Counting distinct ports helped me separate a sweep from repeated attempts against one service. You can [run all six queries locally](https://github.com/khemchandra4/aws-vpc-flow-logs-athena/blob/main/03_replay.py) on synthetic data.
+I configured a CloudWatch alarm for three failed console sign-ins in five minutes. In a [simulation](https://github.com/khemchandra4/security-investigations/tree/main/detections/console-login), two alerts met that threshold.
 
-### [Security investigations](https://github.com/khemchandra4/security-investigations) · Reading the packets behind a login
+- **Closed.** Three users each failed once and confirmed their own attempts.
+- **Escalated.** One account had three failures. Nine seconds after the window closed, a sign-in succeeded from the same address. The account owner disputed it.
 
-In [Cap](https://github.com/khemchandra4/security-investigations/blob/main/cases/cap.md), the FTP server sent two completion replies after a successful login. I matched both replies to directory listings in Wireshark. The file request failed, but the password had already crossed the network in cleartext.
+I also reviewed a test user’s S3 permissions and narrowed the inline policy to object reads and writes in one bucket.
 
-## Professional experience
+### [VPC Flow Logs and Athena](https://github.com/khemchandra4/aws-vpc-flow-logs-athena)
 
-I help customers troubleshoot Linux and OpenStack issues, including VM connectivity, backups and recovery. My role gives me exposure to security monitoring and incident response. I also compare cloud dashboard behavior with API responses and retest fixes.
+I grouped rejected traffic by source and destination in Athena. One pair accounted for **204 flow records across 100 ports**. Counting distinct ports helped me distinguish a sweep from repeated attempts against one service. [Replay the six queries locally on synthetic data](https://github.com/khemchandra4/aws-vpc-flow-logs-athena/blob/main/03_replay.py).
+
+### [Hack The Box investigations](https://github.com/khemchandra4/security-investigations)
+
+- [Cap](https://github.com/khemchandra4/security-investigations/blob/main/cases/cap.md) · I traced two FTP completion replies to directory listings in Wireshark. The file request failed, but the login had already exposed a password in cleartext.
+- [Vantage](https://github.com/khemchandra4/security-investigations/blob/main/writeups/vantage.md) · I reassembled a 2,855-byte CSV from two TCP segments and recovered all 50 data rows.
+- [Logging](https://github.com/khemchandra4/security-investigations/blob/main/writeups/logging-ad.md) · I followed nested Active Directory groups to find the three distinct users behind eight membership entries.
+
+## Experience
+
+**Leapswitch Networks** · L1 Cloud Engineer, previously Cloud Engineer Intern
+
+I investigate reports of suspicious activity and help customers secure access to their systems. I troubleshoot compute, storage and networking issues in Linux and OpenStack environments and work with infrastructure teams on recovery.
+
+I also test cloud services and suggest ways to make permissions clearer and catch configuration mistakes before deployment.
 
 ## Technical skills
 
 | Area | Tools and experience |
 | --- | --- |
-| Security labs | Wireshark, CloudTrail, CloudWatch, IAM, Python and SQL |
+| Security labs | Wireshark, AWS CloudTrail, CloudWatch, IAM, Athena, SQL and Python |
+| Security operations | Exposure to security monitoring, endpoint protection and incident response |
 | Infrastructure | Linux and OpenStack, with exposure to GPU infrastructure, storage and live kernel patching with ReadyKernel |
 | Networking | Packet analysis, VPN connectivity, WireGuard and IPsec |
-
-## More casework
-
-- [Vantage](https://github.com/khemchandra4/security-investigations/blob/main/writeups/vantage.md) · I matched 48 distinct TCP segment signatures across two captures and reassembled a CSV response split between packets.
-- [Logging](https://github.com/khemchandra4/security-investigations/blob/main/writeups/logging-ad.md) · I followed nested Active Directory groups to find the three distinct users behind eight membership entries.
 
 ## Additional training
 
